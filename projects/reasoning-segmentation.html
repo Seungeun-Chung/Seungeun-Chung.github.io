@@ -62,7 +62,10 @@
         <tr><td>Retrieved 5 examples</td><td class="n">58.92</td><td class="n">61.43</td></tr>
         <tr class="best"><td>Retrieved 3 + self-check</td><td class="n">58.18</td><td class="n">62.68</td></tr>
       </tbody></table></div>
-    <figure class="rv"><img src="../assets/img/rs.jpg" alt="Watch example: LISA-13B mask next to the mask after the prompt rewrite" loading="lazy"><figcaption>“When you want to know the current time, what part of the watch do you look at?” → “Segment the watch face.”</figcaption></figure>
+    <p class="rv">Three examples from the ReasonSeg set. Left: LISA-13B with the original question. Right: the same model after the rewrite.</p>
+    <figure class="rv"><img src="../assets/img/rs-ex-watch.jpg" alt="Watch example: LISA-13B marks scattered patches; after the rewrite the whole watch face is marked" loading="lazy"><figcaption>“When you want to know the current time, what part of the watch do you look at?” → “Segment the watch face.”</figcaption></figure>
+    <figure class="rv"><img src="../assets/img/rs-ex-turtle.jpg" alt="Turtle example: LISA-13B marks the whole body; after the rewrite only the shell is marked" loading="lazy"><figcaption>“What is the hardest part of the turtle in this image?” → “Segment the turtle’s shell.”</figcaption></figure>
+    <figure class="rv"><img src="../assets/img/rs-ex-cat.jpg" alt="Cat example: LISA-13B marks the nose; after the rewrite both ears are marked" loading="lazy"><figcaption>“What is something that the cat uses to receive sound signals in this image?” → “Segment the cat’s ears.”</figcaption></figure>
     <h2 class="rv">What broke</h2>
     <ul class="rv">
       <li>Sending only the short instruction dropped cIoU to 51.50. LISA was trained on long questions, so I passed the original question and the instruction together.</li>
