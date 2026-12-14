@@ -1,66 +1,78 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-mode="dark">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GuiFiR: reading guitar fingering from video and audio | SeungEun Chung</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GuiFiR: Guitar Finger Reading | SeungEun Chung</title>
 <meta name="description" content="GuiFiR: weakly-supervised hand pose estimation that reads guitar fingering from performance video and audio. State-of-the-art MAE-H 9.372. IEEE Access 2026.">
 <link rel="canonical" href="https://seungeun-chung.github.io/projects/guifir.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="GuiFiR: reading guitar fingering from video and audio | SeungEun Chung">
+<meta property="og:title" content="GuiFiR: Guitar Finger Reading | SeungEun Chung">
 <meta property="og:description" content="GuiFiR: weakly-supervised hand pose estimation that reads guitar fingering from performance video and audio. State-of-the-art MAE-H 9.372. IEEE Access 2026.">
 <meta property="og:url" content="https://seungeun-chung.github.io/projects/guifir.html">
 <meta property="og:image" content="https://seungeun-chung.github.io/assets/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<script>try{var m=localStorage.getItem('sc-mode');if(m)document.documentElement.dataset.mode=m}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body>
-<header class="top"><div class="wrap">
-<a class="home" href="../index.html">SeungEun Chung</a>
-<nav aria-label="Main"><a href="../index.html#work">Work</a><a href="../index.html#publications">Papers</a><a href="../index.html#contact">Contact</a></nav>
-</div></header>
-<main><div class="wrap">
-<p class="crumb"><a href="../index.html#work">All work</a></p>
-<article>
-<header class="page-head"><h1>GuiFiR: reading guitar fingering from video and audio</h1><dl class="facts"><dt>Role</dt><dd>Lead researcher on data and pipeline; second author</dd><dt>When</dt><dd>Sep 2023 – May 2025, Kookmin University AI Lab</dd><dt>Stack</dt><dd>PyTorch, MMPose, HaMeR, WiLoR, Grounding DINO, TabCNN</dd><dt>Result</dt><dd>State-of-the-art MAE-H 9.372</dd><dt>Paper</dt><dd>IEEE Access, vol. 14, pp. 113417–113427, 2026</dd></dl></header>
-<h2>Problem</h2>
-<p>A guitarist learning alone cannot easily check which string and fret each finger is on. Hand pose models find 21 joints, but they do not know where the fretboard is or which note a finger is pressing.</p>
-<p>This was a new task, so there was no labeled data. Labeling fingertips on a fretboard frame by frame is slow and expensive.</p>
+  <nav>
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-logo">SeungEun Chung</a>
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="../index.html#about">About</a></li>
+          <li><a href="../index.html#resume">Experience</a></li>
+          <li><a href="../index.html#projects">Projects</a></li>
+          <li><a href="../index.html#publications">Papers</a></li>
+          <li><a href="../index.html#awards">Awards</a></li>
+        </ul>
+        <button class="mode" id="mode" aria-label="Switch to light mode" title="Light / dark">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
 
-<h2>Approach</h2>
-<figure class="figure"><div class="frame"><img src="../assets/img/guifir.svg" width="480" height="380" alt="Video gives hand pose and fretboard grid, audio gives tablature as pseudo-labels, Hungarian matching assigns each finger to a string and fret"></div>
-<figcaption>Audio tells us which notes were played; that becomes the supervision for where the fingers are.</figcaption></figure>
-<ul>
-<li><strong>Dataset.</strong> Built a synchronized dataset of tabs, fingertip positions and the fretboard grid, plus template-based synthetic images.</li>
-<li><strong>AI-assisted labeling.</strong> Used Grounding DINO to draft hand and fretboard boxes: 5,800 images labeled in 3 hours.</li>
-<li><strong>Weak supervision from audio.</strong> TabCNN transcribes the audio into tablature. Hungarian matching assigns those notes to fingertips, and the match supervises the vision model.</li>
-</ul>
+    <main class="case">
+    <a class="back" href="../index.html#projects">‹ All projects</a>
+    <h1 class="rv">GuiFiR: Guitar Finger Reading</h1>
+    <div class="facts rv"><div><span>Role</span>Lead on data and pipeline, second author</div><div><span>When</span>Sep 2023 – May 2025</div><div><span>Stack</span>PyTorch, MMPose, Grounding DINO, TabCNN</div><div><span>Result</span>MAE-H 9.372, state of the art</div><div><span>Paper</span>IEEE Access, vol. 14, 2026</div></div>
+    <h2 class="rv">Problem</h2>
+    <ul class="rv">
+      <li>Hand pose models find 21 joints but not which string and fret a finger is pressing.</li>
+      <li>A new task, so no labeled data, and frame-by-frame fingertip labels are slow to make.</li>
+    </ul>
+    <h2 class="rv">What I did</h2>
+    <figure class="rv"><img src="../assets/img/guifir.jpg" alt="Guitar performance frame with hand keypoints and the tablature below" loading="lazy"><figcaption>Video frame with hand keypoints, tablature from the audio below.</figcaption></figure>
+    <ul class="rv">
+      <li><strong>Dataset:</strong> synchronized tabs, fingertip positions and fretboard grid, plus template-based synthetic images.</li>
+      <li><strong>Labeling:</strong> Grounding DINO drafts, then correction. 5,800 images in 3 hours.</li>
+      <li><strong>Weak supervision:</strong> TabCNN transcribes the audio; Hungarian matching assigns those notes to fingertips and the match trains the vision model.</li>
+    </ul>
+    <h2 class="rv">Result</h2>
+    <div class="rv"><table>
+      <thead><tr><th>Model</th><th class="n">MAE-H ↓</th></tr></thead>
+      <tbody>
+        <tr><td>HaMeR</td><td class="n">9.646</td></tr>
+        <tr class="best"><td>GuiFiR</td><td class="n">9.372</td></tr>
+      </tbody></table></div>
+    <figure class="rv"><img src="../assets/img/guifir-results.jpg" alt="Six guitar frames with the predicted fretboard grid and fingertips colored by finger" loading="lazy"><figcaption>Predicted fretboard grid and fingertips (colored by finger).</figcaption></figure>
+    <h2 class="rv">What broke</h2>
+    <ul class="rv">
+      <li>The fretting hand hides the neck, so vision alone guesses. Audio doesn’t have that problem, so it became the supervision signal.</li>
+    </ul>
+    <div class="next"><span><a href="license-plate.html">‹ 4K license plate detection</a></span><span></span></div>
+  </main>
 
-<h2>Result</h2>
-<div class="table-wrap"><table>
-<thead><tr><th>Model</th><th class="num">MAE-H (lower is better)</th></tr></thead>
-<tbody>
-<tr><td>HaMeR (prior best)</td><td class="num">9.646</td></tr>
-<tr class="best"><td>GuiFiR</td><td class="num">9.372</td></tr>
-</tbody></table></div>
-<p>State of the art on the proposed task. Published in IEEE Access (2026); I am second author.</p>
+  <footer>
+    <p>© 2026 SeungEun Chung · <a href="mailto:seungeun.chung0222@gmail.com">seungeun.chung0222@gmail.com</a> · <a href="https://www.linkedin.com/in/seung-eun-chung">LinkedIn</a></p>
+  </footer>
+  <button class="to-top" id="toTop" aria-label="Back to top"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 14l6-6 6 6"/></svg></button>
 
-<h2>What broke, and what I changed</h2>
-<p><strong>Fingers hide the fretboard.</strong> When the fretting hand covers the neck, vision alone guesses. Audio does not have that problem, which is why it became the supervision signal rather than an extra input.</p>
-<p><strong>Labeling would not scale by hand.</strong> Drafting boxes with Grounding DINO and correcting them turned weeks of labeling into hours.</p>
-
-<h2>What I would do next</h2>
-<p>Extend to both hands and other instruments, and use 3D hand models to cover more camera angles.</p>
-
-</article>
-</div></main>
-<footer id="contact"><div class="wrap">
-<p><a href="mailto:seungeun.chung0222@gmail.com">seungeun.chung0222@gmail.com</a></p>
-<p><a href="https://www.linkedin.com/in/seung-eun-chung">LinkedIn</a> &nbsp; <a href="https://github.com/Seungeun-Chung">GitHub</a></p>
-<p>Based in Seoul, open to remote. Korean (native), English (professional).</p>
-<p>Last updated December 2026.</p>
-</div></footer>
+<script src="../assets/js/main.js"></script>
 </body>
 </html>
