@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SeungEun Chung | AI Engineer & Solutions Consultant</title>
+<meta name="description" content="AI engineer who validates models on benchmarks, deploys them on edge hardware, and explains them to the people who decide. Multimodal LLM, computer vision, edge AI.">
+<link rel="canonical" href="https://seungeun-chung.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SeungEun Chung | AI Engineer & Solutions Consultant">
+<meta property="og:description" content="AI engineer who validates models on benchmarks, deploys them on edge hardware, and explains them to the people who decide. Multimodal LLM, computer vision, edge AI.">
+<meta property="og:url" content="https://seungeun-chung.github.io/">
+<meta property="og:image" content="https://seungeun-chung.github.io/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfilePage", "dateModified": "2026-12-15", "mainEntity": {"@type": "Person", "name": "SeungEun Chung", "alternateName": "정승은", "jobTitle": "AI Engineer & Solutions Consultant", "worksFor": {"@type": "Organization", "name": "FPT Software"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Kookmin University"}, "email": "mailto:seungeun.chung0222@gmail.com", "url": "https://seungeun-chung.github.io/", "sameAs": ["https://www.linkedin.com/in/seung-eun-chung", "https://github.com/Seungeun-Chung"], "knowsAbout": ["Multimodal LLM", "Computer Vision", "Edge AI", "PyTorch", "TensorRT", "Solution Architecture"]}}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="home" href="index.html">SeungEun Chung</a>
+<nav aria-label="Main"><a href="index.html#work">Work</a><a href="index.html#publications">Papers</a><a href="index.html#contact">Contact</a></nav>
+</div></header>
+<main>
+<div class="wrap">
+<section class="hero" style="border-top:0">
+  <div class="hero-id">
+    <img src="assets/img/profile.jpg" width="480" height="600" alt="Portrait of SeungEun Chung">
+    <div>
+      <h1>SeungEun Chung <span class="ko" lang="ko">정승은</span></h1>
+      <p class="role">AI Engineer &amp; Solutions Consultant at FPT Software, Seoul</p>
+    </div>
+  </div>
+
+  <figure class="rewrite">
+    <p class="before">“What is something indicating the identity of the car in this image?”</p>
+    <span class="arrow" aria-hidden="true"></span>
+    <p class="after">Segment the license plate.</p>
+    <figcaption>From my master’s thesis: a multimodal LLM turns an implicit question into an explicit instruction, and a frozen segmentation model does the rest. I work the same way with clients: turn a vague request into something we can build and measure.</figcaption>
+  </figure>
+
+  <p class="lede">I turn AI research into solutions clients can trust: validated on benchmarks, deployed on real hardware, and explained to the people who decide.</p>
+  <ul class="links">
+    <li><a href="mailto:seungeun.chung0222@gmail.com">Email me</a></li>
+    <li><a href="https://www.linkedin.com/in/seung-eun-chung">LinkedIn</a></li>
+    <li><a href="https://github.com/Seungeun-Chung">GitHub</a></li>
+  </ul>
+</section>
+
+<section id="work">
+  <h2>Selected work</h2>
+  <div class="work">
+    <article>
+      <a class="fig" href="projects/reasoning-segmentation.html" aria-hidden="true" tabindex="-1"><img src="assets/img/reasoning-seg.svg" width="480" height="510" alt=""></a>
+      <div>
+        <p class="meta">Master’s thesis, May 2025 – Feb 2026</p>
+        <h3><a href="projects/reasoning-segmentation.html">Reasoning segmentation without fine-tuning</a></h3>
+        <p class="result">cIoU <strong>56.80% → 62.68%</strong> on ReasonSeg over LISA-13B</p>
+        <p>Segmentation models fail on questions that need reasoning. Instead of retraining one, I had an MLLM rewrite the question, with retrieved examples and a self-check. No parameter updates.</p>
+        <p><a href="projects/reasoning-segmentation.html">Read the case study</a></p>
+      </div>
+    </article>
+    <article>
+      <a class="fig" href="projects/license-plate.html" aria-hidden="true" tabindex="-1"><img src="assets/img/license-plate.svg" width="480" height="530" alt=""></a>
+      <div>
+        <p class="meta">Industry project, built and delivered solo, Sep 2024 – Feb 2025</p>
+        <h3><a href="projects/license-plate.html">Real-time 4K license plate detection on NVIDIA Jetson</a></h3>
+        <p class="result"><strong>4K at 60 FPS</strong>, F1 <strong>88.25% → 93.48%</strong></p>
+        <p>Plates more than 10 m away are a few pixels wide in 4K video, and the device is a low-power edge board. Frame partitioning kept them sharp without losing real time.</p>
+        <p><a href="projects/license-plate.html">Read the case study</a></p>
+      </div>
+    </article>
+    <article>
+      <a class="fig" href="projects/guifir.html" aria-hidden="true" tabindex="-1"><img src="assets/img/guifir.svg" width="480" height="380" alt=""></a>
+      <div>
+        <p class="meta">Research, co-author, Sep 2023 – May 2025</p>
+        <h3><a href="projects/guifir.html">GuiFiR: reading guitar fingering from video and audio</a></h3>
+        <p class="result">State-of-the-art MAE-H <strong>9.372</strong>, published in IEEE Access</p>
+        <p>A new task with no labeled data. Audio told us which notes were played, so it could supervise where the fingers were.</p>
+        <p><a href="projects/guifir.html">Read the case study</a></p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="how">
+  <h2>How I work with clients</h2>
+  <ol class="steps">
+    <li><span>Start from the client’s real workflow, not from the model.</span></li>
+    <li><span>Scope the smallest PoC that proves value.</span></li>
+    <li><span>Agree on the success metric before building.</span></li>
+  </ol>
+  <p class="muted small" style="margin-top:1rem">At FPT Software I do this for enterprise clients in manufacturing, finance and healthcare, in Korean and English. Client work stays confidential, so it is described here by role only.</p>
+</section>
+
+<section id="experience">
+  <h2>Experience</h2>
+  <ul class="entries">
+    <li>
+      <h3>AI Engineer &amp; Solutions Consultant, FPT Software</h3>
+      <span class="when">Apr 2026 – present, Seoul</span>
+      <p style="margin:0.4rem 0 0">AI engineer in a split role across R&amp;D and client-facing solution consulting.</p>
+      <ul class="bullets">
+        <li>Build and evaluate computer vision models in a multi-year AI R&amp;D project</li>
+        <li>Scope PoCs and design AI solution architectures for enterprise clients in manufacturing, finance and healthcare, including on-premise environments</li>
+        <li>Write technical proposals and RFI/RFQ responses; present solutions and demos to client stakeholders in Korean and English</li>
+        <li>Assess third-party AI offerings for partnership fit and work with offshore delivery teams in Vietnam</li>
+      </ul>
+    </li>
+  </ul>
+</section>
+
+<section id="publications">
+  <h2>Publications</h2>
+  <ul class="entries">
+    <li><h3>See, Hear, and Understand: Benchmarking Audiovisual Human Speech Understanding in Multimodal Large Language Models</h3>
+      <span class="when">L. T. P. Nguyen, Z. Yu, S. L. Y. Hang, S. An, J. Lee, Y. Ban, <strong>S. Chung</strong>, T.-H. Nguyen, J. Maeng, S. Lee, Y. J. Lee. CVPR 2026 Findings. <a href="https://arxiv.org/abs/2512.02231">arXiv</a></span></li>
+    <li><h3>GuiFiR: Weakly-Supervised Learning of Hand Pose Estimation for Guitar Finger Reading</h3>
+      <span class="when">S. An, <strong>S. Chung</strong>, et al. IEEE Access, vol. 14, pp. 113417–113427, 2026.</span></li>
+    <li><h3>Research on Enhancing Reasoning Segmentation Performance via MLLM-based In-Context Learning</h3>
+      <span class="when"><strong>S. Chung</strong>, et al. IPIU 2026. Best Poster Award.</span></li>
+    <li><h3>Object Detection Method Using Frame Partitioning for Vehicle License Plate Detection</h3>
+      <span class="when"><strong>S. Chung</strong>, et al. IPIU 2025.</span></li>
+  </ul>
+</section>
+
+<section id="more">
+  <h2>More projects</h2>
+  <ul class="entries">
+    <li><h3>AI skin diagnosis from close-up images</h3><span class="when">Industry project, Sep – Dec 2023</span>
+      <p style="margin:0.3rem 0 0">Collected 3,000 close-up images from 157 participants and predicted six skin scores with weighted sampling for imbalanced data. Average accuracy 82.57%; explained results to a non-expert client with XAI (Grad-CAM). Bronze Prize, KMU EE Design Competition 2023.</p></li>
+    <li><h3>Emo-Vision AI: a wearable for the visually impaired</h3><span class="when">Mar – Sep 2023</span>
+      <p style="margin:0.3rem 0 0">Conveys a speaker’s identity and facial expression through vibration without interrupting the conversation. CNN classifiers trained on 7,000+ identity and 5,000+ expression images, mostly self-collected; 98%+ accuracy across five expressions. Grand Award, ASCC 2023.</p></li>
+    <li><h3>Real-time auto-blur for vlogs</h3><span class="when">Sep – Dec 2022</span>
+      <p style="margin:0.3rem 0 0">Blurs every face except pre-registered people in real time with OpenCV face detection and recognition. Bronze Prize, KMU EE Design Competition.</p></li>
+    <li><h3>Presence-aware standby power cut-off</h3><span class="when">Mar – Aug 2022</span>
+      <p style="margin:0.3rem 0 0">A Raspberry Pi with face detection cuts standby power when no one is present. Honorable Mention, KIEE Smart Energy Competition 2022.</p></li>
+  </ul>
+</section>
+
+<section id="awards">
+  <h2>Honors &amp; awards</h2>
+  <ul class="entries">
+    <li>Best Poster Award, IPIU 2026 <span class="when">Feb 2026</span></li>
+    <li>Grand Award, Asian Students’ Capstone Design Contest (ASCC) 2023, Bangkok. Top prize among about 30 entries from 19 universities in 9 Asian countries; presented in English. <span class="when">Sep 2023</span></li>
+    <li>First Place, ASCC 2023 Korea Qualifier <span class="when">Aug 2023</span></li>
+    <li>Top Prize, Kookmin University Capstone Design Idea Competition <span class="when">Aug 2023</span></li>
+    <li>Bronze Prize, Kookmin University EE Design Competition (AI skin diagnosis) <span class="when">Dec 2023</span></li>
+    <li>Bronze Prize, Kookmin University EE Design Competition (real-time auto-blur) <span class="when">Jan 2023</span></li>
+    <li>Honorable Mention, KIEE 13th Smart Energy Competition <span class="when">Jul 2022</span></li>
+  </ul>
+</section>
+
+<section id="education">
+  <div class="cols">
+    <div>
+      <h2>Education</h2>
+      <ul class="entries">
+        <li><h3>Master of Engineering, Electronic Engineering</h3><span class="when">Kookmin University, 2024 – 2026</span>
+          <p class="small" style="margin:0.3rem 0 0">Thesis: Enhancing Reasoning Segmentation via MLLM-based In-Context Learning (AI Lab)</p></li>
+        <li><h3>Bachelor of Engineering, Electronic Engineering</h3><span class="when">Kookmin University, 2020 – 2024</span>
+          <p class="small" style="margin:0.3rem 0 0">Scholarship for Technical Achievement (2 semesters)</p></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Activities</h2>
+      <ul class="entries">
+        <li>Ausung, central band club: President (2022), Head of Production (2021)</li>
+        <li>Dormitory English Communicator &amp; Resident Assistant (2020 – 2024)</li>
+        <li>Electronic Engineering Student Council (2021 – 2024)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+</div>
+</main>
+<footer id="contact"><div class="wrap">
+<p><a href="mailto:seungeun.chung0222@gmail.com">seungeun.chung0222@gmail.com</a></p>
+<p><a href="https://www.linkedin.com/in/seung-eun-chung">LinkedIn</a> &nbsp; <a href="https://github.com/Seungeun-Chung">GitHub</a></p>
+<p>Based in Seoul, open to remote. Korean (native), English (professional).</p>
+<p>Last updated December 2026.</p>
+</div></footer>
+</body>
+</html>

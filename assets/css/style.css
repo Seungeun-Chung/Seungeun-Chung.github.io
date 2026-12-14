@@ -1,0 +1,133 @@
+/* SeungEun Chung — site styles
+   Palette: paper #F6F7F5 · ink #16202B · muted #59636E · rule #D8DCD6 · mask #2B5FD9 (translucent fills = segmentation masks) */
+:root {
+  --paper: #F6F7F5;
+  --ink: #16202B;
+  --muted: #59636E;
+  --rule: #D8DCD6;
+  --mask: #2B5FD9;
+  --mask-fill: rgba(43, 95, 217, 0.13);
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --serif: "IBM Plex Serif", Georgia, serif;
+  --measure: 40rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.0625rem/1.6 var(--sans);
+}
+img, svg { max-width: 100%; height: auto; display: block; }
+a { color: var(--mask); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--mask); outline-offset: 3px; border-radius: 2px; }
+
+.wrap { max-width: 46rem; margin: 0 auto; padding: 0 1.25rem; }
+
+/* top bar */
+.top { border-bottom: 1px solid var(--rule); }
+.top .wrap { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding-top: 0.9rem; padding-bottom: 0.9rem; }
+.top .home { color: var(--ink); text-decoration: none; font-weight: 600; }
+.top nav { display: flex; gap: 1.1rem; font-size: 0.95rem; }
+.top nav a { color: var(--muted); text-decoration: none; }
+.top nav a:hover { color: var(--ink); }
+
+/* hero */
+.hero { padding: 3rem 0 2.5rem; }
+.hero-id { display: flex; gap: 1.25rem; align-items: center; }
+.hero-id img { width: 92px; height: 115px; object-fit: cover; border-radius: 6px; }
+.hero h1 { font-size: 2rem; line-height: 1.15; margin: 0; letter-spacing: -0.01em; font-weight: 600; }
+.hero h1 .ko { font-weight: 400; color: var(--muted); font-size: 1.25rem; margin-left: 0.35rem; }
+.hero .role { margin: 0.35rem 0 0; color: var(--muted); }
+
+/* the signature element: a vague request rewritten as an explicit one */
+.rewrite { margin: 2.25rem 0 1.75rem; font-family: var(--serif); }
+.rewrite .before { font-size: 1.15rem; line-height: 1.5; color: var(--muted); margin: 0; max-width: 34rem; }
+.rewrite .after {
+  display: inline;
+  font-size: clamp(1.6rem, 5vw, 2.3rem);
+  line-height: 1.35;
+  margin: 0;
+  background: var(--mask-fill);
+  box-shadow: inset 0 -2px 0 var(--mask);
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  padding: 0 0.15em;
+}
+.rewrite .arrow { display: block; width: 1px; height: 1.6rem; background: var(--mask); margin: 0.75rem 0 0.75rem 0.2rem; }
+.rewrite figcaption { font-family: var(--sans); font-size: 0.9rem; color: var(--muted); margin-top: 1rem; }
+
+.lede { font-size: 1.15rem; max-width: var(--measure); margin: 0 0 1.5rem; }
+.links { display: flex; flex-wrap: wrap; gap: 0.6rem 1.4rem; margin: 0; padding: 0; list-style: none; }
+.links a { font-weight: 500; }
+
+/* sections */
+section { padding: 2.5rem 0; border-top: 1px solid var(--rule); }
+h2 { font-size: 1.35rem; margin: 0 0 1.25rem; font-weight: 600; letter-spacing: -0.005em; }
+h3 { font-size: 1.1rem; margin: 0 0 0.3rem; font-weight: 600; line-height: 1.35; }
+p { margin: 0 0 1rem; max-width: var(--measure); }
+.muted { color: var(--muted); }
+.small { font-size: 0.92rem; }
+
+/* selected work */
+.work { display: grid; gap: 2.25rem; }
+.work article { display: grid; gap: 1rem; }
+.work .fig { border: 1px solid var(--rule); border-radius: 6px; background: #fff; padding: 0.75rem; }
+.work .meta { font-size: 0.92rem; color: var(--muted); margin: 0 0 0.4rem; }
+.work .result { font-family: var(--serif); font-size: 1.15rem; margin: 0.25rem 0 0.6rem; }
+.work .result strong { font-weight: 600; background: var(--mask-fill); padding: 0 0.12em; }
+.work h3 a { color: var(--ink); text-decoration: none; }
+.work h3 a:hover { color: var(--mask); }
+@media (min-width: 760px) {
+  .work article { grid-template-columns: 15rem 1fr; gap: 1.5rem; align-items: start; }
+}
+
+/* how I work: a real sequence, so it is numbered */
+.steps { counter-reset: step; list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; }
+.steps li { counter-increment: step; display: grid; grid-template-columns: 2rem 1fr; max-width: var(--measure); }
+.steps li::before { content: counter(step); font-family: var(--serif); color: var(--mask); font-size: 1.25rem; line-height: 1.3; }
+
+/* lists */
+.entries { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.1rem; }
+.entries li { max-width: var(--measure); }
+.entries .when { color: var(--muted); font-size: 0.92rem; }
+ul.bullets { margin: 0.4rem 0 0; padding-left: 1.15rem; }
+ul.bullets li { margin: 0.2rem 0; }
+.cols { display: grid; gap: 2rem; }
+@media (min-width: 760px) { .cols { grid-template-columns: 1fr 1fr; } }
+
+/* project pages */
+.crumb { padding-top: 1.5rem; font-size: 0.95rem; }
+.page-head { padding: 1.5rem 0 2rem; }
+.page-head h1 { font-size: clamp(1.6rem, 4.5vw, 2.2rem); line-height: 1.2; margin: 0 0 1rem; font-weight: 600; }
+.facts { display: grid; grid-template-columns: max-content 1fr; gap: 0.35rem 1.25rem; margin: 0; font-size: 0.95rem; }
+.facts dt { color: var(--muted); }
+.facts dd { margin: 0; }
+.figure { margin: 1.5rem 0 1.75rem; }
+.figure .frame { border: 1px solid var(--rule); border-radius: 6px; background: #fff; padding: 1rem; }
+.figure figcaption { font-size: 0.9rem; color: var(--muted); margin-top: 0.6rem; max-width: var(--measure); }
+table { border-collapse: collapse; width: 100%; font-size: 0.95rem; margin: 0.5rem 0 1.25rem; }
+th, td { text-align: left; padding: 0.45rem 0.6rem 0.45rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-weight: 600; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+tr.best td { background: var(--mask-fill); }
+.table-wrap { overflow-x: auto; }
+.quote { font-family: var(--serif); border-left: 2px solid var(--mask); padding-left: 1rem; margin: 1rem 0; max-width: var(--measure); }
+
+footer { border-top: 1px solid var(--rule); padding: 2rem 0 3rem; color: var(--muted); font-size: 0.92rem; }
+footer p { margin: 0.2rem 0; }
+
+@media (max-width: 480px) {
+  body { font-size: 1rem; }
+  .hero { padding-top: 2rem; }
+  .hero h1 { font-size: 1.65rem; }
+  .hero h1 .ko { display: block; margin: 0.15rem 0 0; font-size: 1.05rem; }
+  .top nav { gap: 0.85rem; font-size: 0.9rem; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+html { scroll-behavior: smooth; }
+@media (max-width: 759px) {
+  .work .fig img { max-height: 240px; width: auto; margin: 0 auto; }
+}
