@@ -1,6 +1,6 @@
 # seungeun-chung.github.io
 
-Personal site of SeungEun Chung. Plain HTML, CSS and JS on GitHub Pages, no build step.
+Personal site of Chung SeungEun. Plain HTML, CSS and JS on GitHub Pages, no build step.
 
 - `index.html` home: about, experience, projects, papers, awards
 - `projects/` case studies (reasoning segmentation, 4K license plate detection, GuiFiR)

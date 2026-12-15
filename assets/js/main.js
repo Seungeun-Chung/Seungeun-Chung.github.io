@@ -3,7 +3,7 @@
   var root = document.documentElement, mb = document.getElementById('mode');
   function setMode(m) {
     root.dataset.mode = m;
-    if (mb) mb.setAttribute('aria-label', m === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+    if (mb) mb.setAttribute('aria-checked', m === 'dark' ? 'true' : 'false');
     try { localStorage.setItem('sc-mode', m); } catch (e) {}
   }
   var saved = null; try { saved = localStorage.getItem('sc-mode'); } catch (e) {}
@@ -32,14 +32,25 @@
     e.preventDefault(); animateTo(el.offsetTop - NAV);
   });
 
-  // Highlight the section in view.
+  // Highlight the section in view: the last section whose top has passed 35% of the screen.
   var links = [].slice.call(document.querySelectorAll('.nav-links a[href^="#"]'));
-  if (links.length) {
-    var so = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) links.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id); }); });
-    }, { rootMargin: '-40% 0px -55% 0px' });
-    document.querySelectorAll('main section').forEach(function (s) { so.observe(s); });
+  var secs = [].slice.call(document.querySelectorAll('main section[id]'));
+  function mark(id) { links.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + id); }); }
+  var lock = null;
+  ['wheel', 'touchstart', 'keydown'].forEach(function (ev) { addEventListener(ev, function () { lock = null; }, { passive: true }); });
+  function spy() {
+    if (!secs.length) return;
+    if (lock) { mark(lock); return; }
+    var line = innerHeight * 0.35, cur = secs[0].id;
+    secs.forEach(function (s) { if (s.getBoundingClientRect().top <= line) cur = s.id; });
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) cur = secs[secs.length - 1].id;
+    mark(cur);
   }
+  var tick = false;
+  addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(function () { tick = false; spy(); }); } }, { passive: true });
+  addEventListener('resize', spy);
+  links.forEach(function (a) { a.addEventListener('click', function () { lock = a.getAttribute('href').slice(1); mark(lock); }); });
+  spy();
 
   // Project details open in place.
   document.querySelectorAll('.more').forEach(function (b) {
